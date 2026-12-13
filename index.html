@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Живой сценарий Reels в ChatGPT за 2 минуты · Stasha AI</title>
-<meta name="description" content="Интерактивный гайд-конструктор от Stasha AI: как написать живой сценарий для Reels с ChatGPT за 2 минуты без шаблонов и воды." />
+<title>Живой сценарий Reels в ChatGPT + 7 грехов внимания · Stasha AI</title>
+<meta name="description" content="Интерактивный гайд-конструктор от Stasha AI: как написать сценарий Reels в ChatGPT с дерзкими хуками на базе 7 смертных грехов и гиперконкретных конфликтов." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -62,14 +62,14 @@
   .kicker::after { content: ""; width: 44px; height: 1.5px; background: var(--brass); }
   .hero h1 {
     font-family: "Unbounded", sans-serif;
-    font-size: clamp(22px, 4.1vw, 38px);
+    font-size: clamp(22px, 4vw, 37px);
     font-weight: 800; line-height: 1.15; text-transform: uppercase;
     letter-spacing: -0.02em; color: var(--ink);
   }
   .hero h1 .acc { color: var(--burgundy); }
   .hero-lead {
     margin-top: 16px; padding-left: 18px; border-left: 3px solid var(--burgundy);
-    font-size: 16px; color: var(--muted); max-width: 720px;
+    font-size: 16px; color: var(--muted); max-width: 740px;
   }
 
   .tracker {
@@ -95,7 +95,7 @@
   }
   .sec-head {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .sec-title {
     font-family: "Unbounded", sans-serif;
@@ -103,6 +103,43 @@
     font-weight: 800; text-transform: uppercase; color: var(--ink);
   }
   .sec-title .acc { color: var(--burgundy); }
+  .sec-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; max-width: 740px; }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cmp-bad {
+    background: #F7F2EE; border: 1.5px dashed rgba(110, 96, 84, 0.45);
+    border-radius: 18px; padding: 18px 20px;
+  }
+  .cmp-good {
+    background: #3D0B14; color: #FAF7F2; border: 1.5px solid #6E1D2B;
+    border-radius: 18px; padding: 18px 20px;
+  }
+  .cmp-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .cmp-bad .cmp-tag { color: #8A7B70; }
+  .cmp-good .cmp-tag { color: #E2C799; }
+  .cmp-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .cmp-bad li { font-size: 14px; color: #6B625B; text-decoration: line-through; }
+  .cmp-good li { font-size: 14.5px; color: #FAF7F2; font-weight: 500; }
+
+  .sin-picker { margin-bottom: 16px; }
+  .sin-picker-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--burgundy); margin-bottom: 8px; display: block;
+  }
+  .sin-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sin-chip {
+    appearance: none; cursor: pointer;
+    background: var(--paper); color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font-family: inherit; font-size: 13px; font-weight: 700;
+    transition: all 0.18s;
+  }
+  .sin-chip.active {
+    background: var(--burgundy); border-color: var(--burgundy); color: #FFFDF9;
+  }
 
   .builder-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
@@ -114,7 +151,7 @@
   .field input {
     width: 100%; padding: 13px 14px; border-radius: 14px;
     border: 1.5px solid var(--line); background: var(--paper);
-    font-family: inherit; font-size: 15px; color: var(--ink);
+    font-family: inherit; font-size: 14.5px; color: var(--ink);
     outline: none; transition: border-color 0.2s, background 0.2s;
   }
   .field input:focus { border-color: var(--burgundy); background: #FFFFFF; }
@@ -129,7 +166,7 @@
     color: var(--brass); margin-bottom: 10px;
   }
   .prompt-text {
-    font-family: "Inter", sans-serif; font-size: 15px; line-height: 1.62;
+    font-family: "Inter", sans-serif; font-size: 14.5px; line-height: 1.6;
     white-space: pre-wrap; color: #FAF7F2; margin-bottom: 18px;
   }
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -148,24 +185,41 @@
     border: 1px solid rgba(244, 241, 236, 0.32);
     font-family: inherit; font-size: 13px; font-weight: 600;
     padding: 12px 18px; border-radius: 999px;
-    transition: border-color 0.2s, background 0.2s;
   }
   .btn-secondary:hover { border-color: var(--brass); background: rgba(176, 142, 87, 0.12); }
   .btn-light {
     appearance: none; cursor: pointer;
     background: var(--paper); color: var(--burgundy);
     border: 1.5px solid rgba(110, 29, 43, 0.28);
-    font-family: inherit; font-size: 13px; font-weight: 700;
-    padding: 9px 15px; border-radius: 999px;
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 8px 14px; border-radius: 999px; white-space: nowrap;
     transition: background 0.2s, color 0.2s;
   }
   .btn-light:hover { background: var(--burgundy); color: #FFFDF9; }
+
+  .sins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sin-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .sin-card-wide { grid-column: 1 / -1; background: #FFFDF9; border: 1.5px solid rgba(176, 142, 87, 0.55); }
+  .sin-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 4px;
+  }
+  .sin-title { font-size: 16px; font-weight: 800; color: var(--burgundy); margin-bottom: 6px; }
+  .sin-why { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+  .sin-example {
+    background: #FFFDF9; border-left: 2.5px solid var(--burgundy);
+    padding: 9px 12px; border-radius: 0 10px 10px 0;
+    font-size: 13.5px; color: var(--ink); font-weight: 600;
+  }
+  .sin-card-wide .sin-example { background: var(--paper); }
 
   .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .step-card {
     background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
     padding: 20px; display: flex; flex-direction: column; gap: 10px;
-    transition: border-color 0.2s;
   }
   .step-card.done { border-color: var(--burgundy); background: #FFFDF9; }
   .step-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -182,24 +236,7 @@
     background: var(--burgundy); border-color: var(--burgundy); color: #FFFDF9;
   }
   .step-card h3 { font-size: 16px; font-weight: 800; color: var(--ink); }
-  .step-card p { font-size: 14.5px; color: var(--muted); }
-  .step-ex {
-    background: #FFFDF9; border-left: 2.5px solid var(--brass);
-    padding: 9px 12px; border-radius: 0 10px 10px 0;
-    font-size: 13.5px; color: var(--ink);
-  }
-
-  .hooks-list { display: flex; flex-direction: column; gap: 12px; }
-  .hook-card {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
-    padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .hook-tag {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--brass); margin-bottom: 4px;
-  }
-  .hook-formula { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-  .hook-sample { font-size: 13.5px; color: var(--muted); }
+  .step-card p { font-size: 14px; color: var(--muted); }
 
   .cta-box {
     background: linear-gradient(135deg, #3D0B14 0%, #6E1D2B 100%);
@@ -232,8 +269,7 @@
     .sec-title { font-size: 16px; }
     .prompt-box { padding: 16px 14px; }
     .prompt-text { font-size: 13.5px; }
-    .builder-grid, .steps-grid { grid-template-columns: 1fr; }
-    .hook-card { flex-direction: column; align-items: flex-start; }
+    .builder-grid, .steps-grid, .compare-grid, .sins-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -249,9 +285,9 @@
 
   <header class="hero">
     <div class="kicker">ИНТЕРАКТИВНЫЙ ГАЙД · СЦЕНАРИЙ</div>
-    <h1>ЖИВОЙ СЦЕНАРИЙ REELS В CHATGPT <span class="acc">ЗА 2 МИНУТЫ</span></h1>
+    <h1>ЖИВОЙ СЦЕНАРИЙ REELS В CHATGPT <span class="acc">+ 7 ГРЕХОВ ВНИМАНИЯ</span></h1>
     <p class="hero-lead">
-      Если написать нейросети просто «придумай мне рилс», она выдаст безликий текст, который пролистают на второй секунде. Ниже готовый конструктор запроса и 4 простых шага, чтобы ChatGPT писал живым разговорным языком под вашу аудиторию.
+      «3 причины», «5 советов» и «10 способов» больше не работают: мозг пролистывает их за полсекунды как рекламу. Ниже готовый конструктор запроса для ChatGPT и матрица провокационных хуков на базе 7 смертных грехов и гиперконкретных конфликтов, которые заставляют зрителя замереть в первые 2 секунды.
     </p>
     <div class="tracker">
       <div class="tracker-info">Ваш прогресс: <span id="progCount">0 из 4</span> шагов</div>
@@ -259,28 +295,66 @@
     </div>
   </header>
 
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">ЧТО УМЕРЛО <span class="acc">VS ЧТО ПРОБИВАЕТ ЛЕНТУ</span></h2>
+    </div>
+    <div class="compare-grid">
+      <div class="cmp-bad">
+        <div class="cmp-tag">✕ БАННЕРНАЯ СЛЕПОТА (ПРОЛИСТАЮТ ЗА 0.5 СЕК)</div>
+        <ul class="cmp-list">
+          <li>«3 причины, почему вы набираете вес»</li>
+          <li>«5 советов, как написать хороший сценарий Reels»</li>
+          <li>«10 промптов ChatGPT для экспертов»</li>
+          <li>«Почему у одних блог растёт, а у других нет?»</li>
+        </ul>
+      </div>
+      <div class="cmp-good">
+        <div class="cmp-tag">✦ ЦЕПЛЯЕТ С 1-Й СЕКУНДЫ (ЭМОЦИЯ + КОНФЛИКТ)</div>
+        <ul class="cmp-list">
+          <li>«Мой клиент съел на 4 186 ккал и клялся, что почти ничего не ест»</li>
+          <li>«Забирайте промпт, после которого бывшая вашего парня будет смотреть ваши сторис с фейка»</li>
+          <li>«Ваша самая скучная конкурентка собирает 1,4 млн просмотров, пока вы сидите на 300. Я вскрыла её схему»</li>
+          <li>«Я отдала нейросети 6 184 личных файла, и она нашла 68 кадров, которые я забыла удалить»</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="builder">
     <div class="sec-head">
-      <h2 class="sec-title">КОНСТРУКТОР <span class="acc">ЗАПРОСА</span></h2>
+      <h2 class="sec-title">КОНСТРУКТОР <span class="acc">ЗАПРОСА ДЛЯ CHATGPT</span></h2>
       <button class="btn-light" type="button" id="fillDemoBtn">Подставить пример</button>
+    </div>
+
+    <div class="sin-picker">
+      <span class="sin-picker-label">Выберите триггер для первых 2 секунд (вшивается в запрос):</span>
+      <div class="sin-chips" id="sinChips">
+        <button type="button" class="sin-chip active" data-sin="Зависть (вызвать острую зависть и страх отстать от тех, у кого получается легче)">Зависть</button>
+        <button type="button" class="sin-chip" data-sin="Гиперконкретный шок-конфликт (неровная точная цифра + абсурдное противоречие с реальностью)">Шок-цифра + конфликт</button>
+        <button type="button" class="sin-chip" data-sin="Гнев и провокация (смелое заявление, с которым захочется поспорить в комментариях)">Гнев / Провокация</button>
+        <button type="button" class="sin-chip" data-sin="Гордыня и статус (укол по эго и страх выглядеть дилетантом на фоне сильных)">Гордыня / Статус</button>
+        <button type="button" class="sin-chip" data-sin="Лень (радикально лёгкий путь, который отменяет долгую рутину за 1 действие)">Лень</button>
+        <button type="button" class="sin-chip" data-sin="Запретный инсайд (эффект подслушанной правды, о которой в нише молчат)">Запретный инсайд</button>
+      </div>
     </div>
 
     <div class="builder-grid">
       <div class="field">
         <label for="fIdea">1. Ваша главная мысль</label>
-        <input id="fIdea" type="text" placeholder="Например: как новичку выбрать тему для блога" />
+        <input id="fIdea" type="text" placeholder="Например: как писать тексты, от которых не оторваться" />
       </div>
       <div class="field">
         <label for="fAudience">2. Для кого этот ролик</label>
-        <input id="fAudience" type="text" placeholder="Например: эксперты, которые давно хотят вести блог" />
+        <input id="fAudience" type="text" placeholder="Например: эксперты, чьи посты никто не читает" />
       </div>
       <div class="field">
-        <label for="fProblem">3. Какую проблему решает</label>
-        <input id="fProblem" type="text" placeholder="Например: ступор перед камерой и страх снимать впустую" />
+        <label for="fProblem">3. Какую боль или иллюзию ломаем</label>
+        <input id="fProblem" type="text" placeholder="Например: пишут правильные умные тексты и получают 2 лайка" />
       </div>
       <div class="field">
-        <label for="fResult">4. Что человек сделает после просмотра</label>
-        <input id="fResult" type="text" placeholder="Например: за 10 минут выпишет 5 рабочих тем на неделю" />
+        <label for="fResult">4. Что человек заберёт после просмотра</label>
+        <input id="fResult" type="text" placeholder="Например: перепишет свой пост за 2 минуты и получит отклик" />
       </div>
     </div>
 
@@ -296,7 +370,86 @@
 
   <section class="section">
     <div class="sec-head">
-      <h2 class="sec-title">ПОШАГОВАЯ <span class="acc">СХЕМА</span></h2>
+      <h2 class="sec-title">7 СМЕРТНЫХ ГРЕХОВ <span class="acc">ДЛЯ ПЕРВЫХ 2 СЕКУНД</span></h2>
+    </div>
+    <p class="sec-sub">Люди останавливают палец не на логике, а на первобытной эмоции. Выбирайте один триггер и бейте точно в него с первой секунды ролика.</p>
+
+    <div class="sins-grid">
+      <article class="sin-card">
+        <div>
+          <div class="sin-tag">01 · ЗАВИСТЬ (ENVY)</div>
+          <div class="sin-title">«Почему у неё получается, а у меня нет?»</div>
+          <div class="sin-why">Острый укол чужого лёгкого успеха включает внимание мгновенно.</div>
+          <div class="sin-example">«Забирайте промпт, с которым ваши сторис будет перечитывать с фейка даже бывшая вашего парня.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 провокационных хука для Reels на триггер ЗАВИСТЬ: покажи резкий контраст между теми, кто делает по-старому, и тем, кто забирает всё внимание легче.">Взять триггер</button>
+      </article>
+
+      <article class="sin-card">
+        <div>
+          <div class="sin-tag">02 · ГНЕВ (WRATH / RAGE BAIT)</div>
+          <div class="sin-title">«В смысле?! Это неправда!»</div>
+          <div class="sin-why">Человек обожает спорить и защищать свою правоту, комментарии взрывают охваты.</div>
+          <div class="sin-example">«Если вы до сих пор пишете ChatGPT "ты опытный маркетолог", лучше вообще закройте приложение.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 провокационных хука на триггер ГНЕВ (rage bait): разрушь популярный миф в моей нише так, чтобы люди захотели поспорить в комментариях.">Взять триггер</button>
+      </article>
+
+      <article class="sin-card">
+        <div>
+          <div class="sin-tag">03 · ГОРДЫНЯ (PRIDE / СТАТУС)</div>
+          <div class="sin-title">«Неужели я выгляжу как дилетант?»</div>
+          <div class="sin-why">Страх отстать от сильных и потерять статус заставляет досмотреть до конца.</div>
+          <div class="sin-example">«По одной этой фразе в шапке профиля сразу видно, кто продаёт за 3 000 ₽, а кто за 150 000 ₽.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 хука на триггер ГОРДЫНЯ и статус: покажи мелкую деталь, которая сразу выдаёт дилетанта и отделяет его от дорогого профи.">Взять триггер</button>
+      </article>
+
+      <article class="sin-card">
+        <div>
+          <div class="sin-tag">04 · ЛЕНЬ (SLOTH)</div>
+          <div class="sin-title">«Можно вообще это не делать руками?»</div>
+          <div class="sin-why">Мозг цепляется мёртвой хваткой за всё, что отменяет скучную рутину.</div>
+          <div class="sin-example">«Я перестала писать сценарии руками 3 месяца назад. Одна кнопка собирает мне неделю контента за 43 секунды.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 хука на триггер ЛЕНЬ: покажи, как полностью отменить самую бесячую рутину в моей теме с точной неровной цифрой по времени.">Взять триггер</button>
+      </article>
+
+      <article class="sin-card">
+        <div>
+          <div class="sin-tag">05 · АЛЧНОСТЬ (GREED)</div>
+          <div class="sin-title">«Где скрытая лазейка, о которой молчат?»</div>
+          <div class="sin-why">Жажда короткого пути к деньгам, охватам и ресурсам, которые «прячут».</div>
+          <div class="sin-example">«Все платят за это по 30 000 ₽ в месяц, хотя внутри бесплатного инструмента эта кнопка спрятана в настройках.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 хука на триггер АЛЧНОСТЬ: покажи скрытую лазейку, бесплатный способ или неочевидную выгоду, о которой в нише умалчивают.">Взять триггер</button>
+      </article>
+
+      <article class="sin-card">
+        <div>
+          <div class="sin-tag">06 · ПОХОТЬ / ПРИТЯЖЕНИЕ (LUST)</div>
+          <div class="sin-title">«Хочу, чтобы на меня смотрели так же»</div>
+          <div class="sin-why">Не только про секс, но и про магнетизм, роскошь, одержимость и власть над вниманием.</div>
+          <div class="sin-example">«После этой правки в подаче мне начали писать люди, которые просто молча смотрели мой блог полгода.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 хука на триггер ПРИТЯЖЕНИЕ и магнетизм: покажи деталь, от которой аудитория буквально залипает на автора и не может отвести взгляд.">Взять триггер</button>
+      </article>
+
+      <article class="sin-card sin-card-wide">
+        <div>
+          <div class="sin-tag">07 · ЧРЕВОУГОДИЕ / ЗАПРЕТНЫЙ ПЛОД + ГИПЕРКОНКРЕТНАЯ ЦИФРА</div>
+          <div class="sin-title">«Что там, чёрт возьми, произошло?!»</div>
+          <div class="sin-why">Неровная точная цифра (4 186, 6 184, 68, 43 сек) воспринимается мозгом как 100% реальный факт, а противоречие внутри фразы не даёт пролистать.</div>
+          <div class="sin-example">«Мой клиент съел на 4 186 ккал и с пеной у рта доказывал, что почти ничего не ест. Показываю, где прятались лишние 2 400.»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Напиши 3 хука через ГИПЕРКОНКРЕТНЫЙ КОНФЛИКТ: используй неровную точную цифру (не круглую!) и резкое противоречие между тем, что человек говорит, и тем, что происходит на самом деле.">Взять триггер</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">ПОШАГОВАЯ <span class="acc">СХЕМА СБОРКИ</span></h2>
     </div>
     <div class="steps-grid">
       <article class="step-card" data-step="1">
@@ -304,9 +457,8 @@
           <span class="step-num">ШАГ 01</span>
           <button class="check-btn" type="button">Отметить</button>
         </div>
-        <h3>Одна простая своя мысль</h3>
-        <p>Не пытайтесь уместить всю профессию в 40 секунд. Один ролик раскрывает ровно одну понятную идею.</p>
-        <div class="step-ex">Пример: «Хочу показать, как новичку придумать первую тему для блога за 10 минут».</div>
+        <h3>Одна живая мысль + 1 грех</h3>
+        <p>Выберите одну острую мысль и один триггер из матрицы выше. Не пытайтесь быть «удобным экспертом» для всех сразу.</p>
       </article>
 
       <article class="step-card" data-step="2">
@@ -314,9 +466,8 @@
           <span class="step-num">ШАГ 02</span>
           <button class="check-btn" type="button">Отметить</button>
         </div>
-        <h3>Задайте три опоры</h3>
-        <p>ChatGPT пока не знает ваш контекст. Дайте ему три ориентира: для кого ролик, какую боль он закрывает и что зритель сможет сделать сразу после просмотра.</p>
-        <div class="step-ex">Без этих трёх опор нейросеть всегда скатывается в общие советы из учебника.</div>
+        <h3>Заполните 4 поля конструктора</h3>
+        <p>Скопируйте собранный запрос и отправьте в ChatGPT. В нём уже зашит запрет на «3 причины» и на канцелярит.</p>
       </article>
 
       <article class="step-card" data-step="3">
@@ -324,9 +475,8 @@
           <span class="step-num">ШАГ 03</span>
           <button class="check-btn" type="button">Отметить</button>
         </div>
-        <h3>Просите 3 разных начала</h3>
-        <p>Никогда не берите первый вариант вступления. Попросите сразу три разных хука на первые 2 секунды и выберите тот, который цепляет сильнее.</p>
-        <div class="step-ex">Контраст, личная проверка или разрыв привычного шаблона работают лучше всего.</div>
+        <h3>Выберите самое наглое начало</h3>
+        <p>Из 3 вариантов хука берите не самый «правильный», а тот, от которого внутри ёкает мысль: «Неужели я правда это скажу?»</p>
       </article>
 
       <article class="step-card" data-step="4">
@@ -334,50 +484,15 @@
           <span class="step-num">ШАГ 04</span>
           <button class="check-btn" type="button">Отметить</button>
         </div>
-        <h3>Прочитайте вслух и вычеркните лишнее</h3>
-        <p>Главный фильтр живого сценария: проговорите текст вслух. Всё, что звучит неестественно и что вы сами бы не сказали в разговоре, сразу меняйте.</p>
-        <div class="step-ex">На правку уходит 30 секунд, а ощущение «написано нейросетью» исчезает полностью.</div>
+        <h3>Прочитайте вслух за 30 секунд</h3>
+        <p>Вычеркните каждое слово, которое вы бы никогда не сказали подруге за кофе. Остаётся только живая речь и чистый ритм.</p>
       </article>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="sec-head">
-      <h2 class="sec-title">3 ФОРМУЛЫ ХУКОВ <span class="acc">НА ПЕРВЫЕ 2 СЕКУНДЫ</span></h2>
-    </div>
-    <div class="hooks-list">
-      <div class="hook-card">
-        <div>
-          <div class="hook-tag">01 · ОТКАЗ ОТ ОШИБКИ</div>
-          <div class="hook-formula">«Я бы не стала [привычное действие], потому что [главная причина]»</div>
-          <div class="hook-sample">Пример: «Я бы не стала писать ChatGPT просто «придумай мне рилс», потому что он пока вообще вас не знает».</div>
-        </div>
-        <button class="btn-light copy-hook" type="button" data-copy="Я бы не стала [привычное действие], потому что [главная причина].">Копировать</button>
-      </div>
-
-      <div class="hook-card">
-        <div>
-          <div class="hook-tag">02 · БЫСТРЫЙ РЕЗУЛЬТАТ С ЦИФРОЙ</div>
-          <div class="hook-formula">«Вот [число] вещи, которые за [время] решат [конкретную задачу]»</div>
-          <div class="hook-sample">Пример: «Вот 3 строчки в запросе, после которых ChatGPT за 2 минуты пишет живой сценарий без воды».</div>
-        </div>
-        <button class="btn-light copy-hook" type="button" data-copy="Вот [число] вещи, которые за [время] решат [конкретную задачу].">Копировать</button>
-      </div>
-
-      <div class="hook-card">
-        <div>
-          <div class="hook-tag">03 · КОНТРАСТ ДО / ПОСЛЕ</div>
-          <div class="hook-formula">«Почему у одних [сильный результат], а у других [типичный провал]?»</div>
-          <div class="hook-sample">Пример: «Почему у одних ролики приносят заявки каждый день, а у других застревают на 200 просмотрах?»</div>
-        </div>
-        <button class="btn-light copy-hook" type="button" data-copy="Почему у одних [сильный результат], а у других [типичный провал]?">Копировать</button>
-      </div>
     </div>
   </section>
 
   <section class="cta-box">
     <div>
-      <h2>БОЛЬШЕ РАБОЧИХ ИИ-ИНСТРУМЕНТОВ</h2>
+      <h2>БОЛЬШЕ РАБОЧИХ ИИ-СИСТЕМ</h2>
       <p>В моём Telegram-канале CTRL + AI + STASHA регулярно выкладываю готовые промпты, интерактивные гайды и разборы систем, которые снимают рутину по блогу.</p>
     </div>
     <a class="btn-gold" href="https://t.me/stashaai" target="_blank" rel="noopener">Перейти в @stashaai ✦</a>
@@ -397,23 +512,26 @@
   const copyPromptBtn = document.getElementById('copyPromptBtn');
   const fillDemoBtn = document.getElementById('fillDemoBtn');
   const clearBtn = document.getElementById('clearBtn');
+  let selectedSin = document.querySelector('.sin-chip.active').dataset.sin;
 
   function buildPrompt() {
-    const idea = fIdea.value.trim() || '[напишите одну простую мысль]';
+    const idea = fIdea.value.trim() || '[напишите одну острую мысль]';
     const audience = fAudience.value.trim() || '[опишите зрителя в 1 предложении]';
-    const problem = fProblem.value.trim() || '[какую конкретную задачу решает ролик]';
-    const result = fResult.value.trim() || '[что человек сможет сделать сразу после просмотра]';
+    const problem = fProblem.value.trim() || '[какую боль или иллюзию ломаем]';
+    const result = fResult.value.trim() || '[что человек заберёт сразу после просмотра]';
     return (
-`Мне нужен короткий сценарий для Reels на 35-45 секунд.
+`Мне нужен цепляющий сценарий для Reels на 35-45 секунд.
 
 Моя главная мысль: ${idea}
 Для кого этот ролик: ${audience}
-Какую проблему он решает: ${problem}
-Что человек сделает после просмотра: ${result}
+Какую боль или иллюзию ломаем: ${problem}
+Что человек заберёт после просмотра: ${result}
+Главный триггер для первых 2 секунд: ${selectedSin}
 
-Задача:
-1. Предложи 3 разных цепляющих начала на первые 2 секунды (разные механики: контраст, отказ от ошибки, быстрый результат).
-2. Напиши один короткий сценарий живым разговорным языком на «вы», без канцелярита, длинных вступлений, воды и нейросетевых штампов.`
+Жёсткие правила:
+1. ЗАПРЕЩЕНО начинать со скучных списков («3 причины», «5 советов», «10 способов», «почему у одних X, а у других Y»).
+2. Предложи 3 дерзких, провокационных начала на первые 2 секунды через выбранный триггер, конкретную неровную цифру или резкий конфликт с реальностью, чтобы зритель замер с мыслью «что там вообще происходит?».
+3. Напиши один короткий сценарий живым разговорным языком на «вы», без канцелярита, вступлений, воды и нейросетевых штампов.`
     );
   }
 
@@ -421,14 +539,23 @@
     promptPreview.textContent = buildPrompt();
   }
 
+  document.querySelectorAll('.sin-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.sin-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedSin = chip.dataset.sin;
+      renderPrompt();
+    });
+  });
+
   [fIdea, fAudience, fProblem, fResult].forEach(el => el.addEventListener('input', renderPrompt));
   renderPrompt();
 
   fillDemoBtn.addEventListener('click', () => {
-    fIdea.value = 'Как новичку придумать рабочую тему для блога без мучений';
-    fAudience.value = 'Эксперты и предприниматели, которые хотят выйти в Reels с нуля';
-    fProblem.value = 'Ступор перед камерой и непонимание, о чём снимать ролики';
-    fResult.value = 'За 10 минут выпишет 5 конкретных тем на ближайшую неделю';
+    fIdea.value = 'Как писать тексты для блога, от которых невозможно оторваться';
+    fAudience.value = 'Эксперты, чьи правильные посты никто не читает и не сохраняет';
+    fProblem.value = 'Пишут как из учебника и удивляются, почему охваты встали на 200';
+    fResult.value = 'Перепишет свой ближайший пост за 2 минуты и получит волну реакций';
     renderPrompt();
   });
 
@@ -458,7 +585,7 @@
 
   document.querySelectorAll('.copy-hook').forEach(btn => {
     btn.addEventListener('click', () => {
-      copyText(btn.dataset.copy, btn, 'Копировать');
+      copyText(btn.dataset.copy, btn, 'Взять триггер');
     });
   });
 
