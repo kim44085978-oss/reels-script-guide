@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Живой сценарий Reels в ChatGPT за 2 минуты · Stasha AI</title>
+<meta name="description" content="Интерактивный гайд-конструктор от Stasha AI: как написать живой сценарий для Reels с ChatGPT за 2 минуты без шаблонов и воды." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --porcelain: #F4F1EC;
+    --card: #FFFDF9;
+    --paper: #FAF7F2;
+    --ink: #1C1A18;
+    --muted: #4A443E;
+    --burgundy: #6E1D2B;
+    --burgundy-dark: #4B111C;
+    --burgundy-soft: rgba(110, 29, 43, 0.08);
+    --brass: #B08E57;
+    --line: rgba(110, 96, 84, 0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(circle at 12% 4%, rgba(176, 142, 87, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(110, 29, 43, 0.07), transparent 40%),
+      var(--porcelain);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 26px 18px 80px; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 20px; border-radius: 999px;
+    background: rgba(255, 253, 249, 0.9);
+    border: 1px solid var(--line);
+    margin-bottom: 24px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .topbar-brand { color: var(--burgundy); }
+  .topbar-links { display: flex; gap: 14px; align-items: center; }
+  .topbar a { color: var(--muted); text-decoration: none; }
+  .topbar a:hover { color: var(--burgundy); }
+
+  .hero {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 28px;
+    padding: 38px 32px 32px; box-shadow: 0 20px 50px rgba(28, 26, 24, 0.06);
+    margin-bottom: 24px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 14px;
+  }
+  .kicker::after { content: ""; width: 44px; height: 1.5px; background: var(--brass); }
+  .hero h1 {
+    font-family: "Unbounded", sans-serif;
+    font-size: clamp(22px, 4.1vw, 38px);
+    font-weight: 800; line-height: 1.15; text-transform: uppercase;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .hero h1 .acc { color: var(--burgundy); }
+  .hero-lead {
+    margin-top: 16px; padding-left: 18px; border-left: 3px solid var(--burgundy);
+    font-size: 16px; color: var(--muted); max-width: 720px;
+  }
+
+  .tracker {
+    margin-top: 22px; padding: 15px 18px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .tracker-info { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .tracker-info span { color: var(--burgundy); }
+  .prog-bar {
+    flex: 1; min-width: 160px; height: 8px;
+    background: rgba(110, 96, 84, 0.16); border-radius: 99px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass), var(--burgundy));
+    border-radius: 99px; transition: width 0.3s ease;
+  }
+
+  .section {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 26px;
+    padding: 30px 28px; margin-bottom: 22px;
+    box-shadow: 0 14px 36px rgba(28, 26, 24, 0.04);
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .sec-title {
+    font-family: "Unbounded", sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 800; text-transform: uppercase; color: var(--ink);
+  }
+  .sec-title .acc { color: var(--burgundy); }
+
+  .builder-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+  }
+  .field label {
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--burgundy); margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%; padding: 13px 14px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: var(--paper);
+    font-family: inherit; font-size: 15px; color: var(--ink);
+    outline: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .field input:focus { border-color: var(--burgundy); background: #FFFFFF; }
+  .field input::placeholder { color: #8A8177; }
+
+  .prompt-box {
+    background: #1C1A18; color: #F4F1EC; border-radius: 20px; padding: 22px 22px 18px;
+    border: 1.5px solid rgba(176, 142, 87, 0.35);
+  }
+  .prompt-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 10px;
+  }
+  .prompt-text {
+    font-family: "Inter", sans-serif; font-size: 15px; line-height: 1.62;
+    white-space: pre-wrap; color: #FAF7F2; margin-bottom: 18px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-primary {
+    appearance: none; border: none; cursor: pointer;
+    background: var(--burgundy); color: #FFFDF9;
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    padding: 13px 22px; border-radius: 999px;
+    transition: transform 0.15s, background 0.2s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    appearance: none; cursor: pointer;
+    background: transparent; color: #F4F1EC;
+    border: 1px solid rgba(244, 241, 236, 0.32);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 12px 18px; border-radius: 999px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--brass); background: rgba(176, 142, 87, 0.12); }
+  .btn-light {
+    appearance: none; cursor: pointer;
+    background: var(--paper); color: var(--burgundy);
+    border: 1.5px solid rgba(110, 29, 43, 0.28);
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    padding: 9px 15px; border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-light:hover { background: var(--burgundy); color: #FFFDF9; }
+
+  .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .step-card {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.2s;
+  }
+  .step-card.done { border-color: var(--burgundy); background: #FFFDF9; }
+  .step-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .step-num {
+    font-family: "Unbounded", sans-serif; font-size: 12px; font-weight: 800;
+    color: var(--brass); letter-spacing: 0.1em;
+  }
+  .check-btn {
+    appearance: none; cursor: pointer; border: 1.5px solid var(--line);
+    background: #FFFDF9; color: var(--muted); font-family: inherit;
+    font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  }
+  .step-card.done .check-btn {
+    background: var(--burgundy); border-color: var(--burgundy); color: #FFFDF9;
+  }
+  .step-card h3 { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .step-card p { font-size: 14.5px; color: var(--muted); }
+  .step-ex {
+    background: #FFFDF9; border-left: 2.5px solid var(--brass);
+    padding: 9px 12px; border-radius: 0 10px 10px 0;
+    font-size: 13.5px; color: var(--ink);
+  }
+
+  .hooks-list { display: flex; flex-direction: column; gap: 12px; }
+  .hook-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .hook-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 4px;
+  }
+  .hook-formula { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .hook-sample { font-size: 13.5px; color: var(--muted); }
+
+  .cta-box {
+    background: linear-gradient(135deg, #3D0B14 0%, #6E1D2B 100%);
+    color: #FAF7F2; border-radius: 26px; padding: 32px 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .cta-box h2 {
+    font-family: "Unbounded", sans-serif; font-size: clamp(18px, 2.8vw, 24px);
+    font-weight: 800; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .cta-box p { font-size: 15px; color: rgba(250, 247, 242, 0.88); max-width: 540px; }
+  .btn-gold {
+    background: #FAF7F2; color: var(--burgundy); text-decoration: none;
+    font-size: 14px; font-weight: 800; padding: 14px 24px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .btn-gold:hover { background: #EFE6D8; }
+
+  .footer {
+    margin-top: 28px; text-align: center; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #7A6E63;
+  }
+  .footer a { color: var(--burgundy); text-decoration: none; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 14px 12px 56px; max-width: 100vw; }
+    .topbar { padding: 10px 14px; font-size: 10.5px; gap: 6px; border-radius: 18px; }
+    .hero, .section, .cta-box { padding: 20px 16px; border-radius: 20px; }
+    .hero h1 { font-size: 19px; line-height: 1.22; word-break: break-word; }
+    .sec-title { font-size: 16px; }
+    .prompt-box { padding: 16px 14px; }
+    .prompt-text { font-size: 13.5px; }
+    .builder-grid, .steps-grid { grid-template-columns: 1fr; }
+    .hook-card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <span class="topbar-brand">CTRL + AI + STASHA</span>
+    <div class="topbar-links">
+      <a href="https://instagram.com/stasha.strebkova" target="_blank" rel="noopener">@stasha.strebkova</a>
+      <a href="https://t.me/stashaai" target="_blank" rel="noopener">TG: @stashaai</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker">ИНТЕРАКТИВНЫЙ ГАЙД · СЦЕНАРИЙ</div>
+    <h1>ЖИВОЙ СЦЕНАРИЙ REELS В CHATGPT <span class="acc">ЗА 2 МИНУТЫ</span></h1>
+    <p class="hero-lead">
+      Если написать нейросети просто «придумай мне рилс», она выдаст безликий текст, который пролистают на второй секунде. Ниже готовый конструктор запроса и 4 простых шага, чтобы ChatGPT писал живым разговорным языком под вашу аудиторию.
+    </p>
+    <div class="tracker">
+      <div class="tracker-info">Ваш прогресс: <span id="progCount">0 из 4</span> шагов</div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </header>
+
+  <section class="section" id="builder">
+    <div class="sec-head">
+      <h2 class="sec-title">КОНСТРУКТОР <span class="acc">ЗАПРОСА</span></h2>
+      <button class="btn-light" type="button" id="fillDemoBtn">Подставить пример</button>
+    </div>
+
+    <div class="builder-grid">
+      <div class="field">
+        <label for="fIdea">1. Ваша главная мысль</label>
+        <input id="fIdea" type="text" placeholder="Например: как новичку выбрать тему для блога" />
+      </div>
+      <div class="field">
+        <label for="fAudience">2. Для кого этот ролик</label>
+        <input id="fAudience" type="text" placeholder="Например: эксперты, которые давно хотят вести блог" />
+      </div>
+      <div class="field">
+        <label for="fProblem">3. Какую проблему решает</label>
+        <input id="fProblem" type="text" placeholder="Например: ступор перед камерой и страх снимать впустую" />
+      </div>
+      <div class="field">
+        <label for="fResult">4. Что человек сделает после просмотра</label>
+        <input id="fResult" type="text" placeholder="Например: за 10 минут выпишет 5 рабочих тем на неделю" />
+      </div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-label">✦ ГОТОВЫЙ ЗАПРОС ДЛЯ CHATGPT (ОБНОВЛЯЕТСЯ АВТОМАТИЧЕСКИ)</div>
+      <div class="prompt-text" id="promptPreview"></div>
+      <div class="btn-row">
+        <button class="btn-primary" type="button" id="copyPromptBtn">Скопировать готовый запрос</button>
+        <button class="btn-secondary" type="button" id="clearBtn">Очистить поля</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">ПОШАГОВАЯ <span class="acc">СХЕМА</span></h2>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card" data-step="1">
+        <div class="step-top">
+          <span class="step-num">ШАГ 01</span>
+          <button class="check-btn" type="button">Отметить</button>
+        </div>
+        <h3>Одна простая своя мысль</h3>
+        <p>Не пытайтесь уместить всю профессию в 40 секунд. Один ролик раскрывает ровно одну понятную идею.</p>
+        <div class="step-ex">Пример: «Хочу показать, как новичку придумать первую тему для блога за 10 минут».</div>
+      </article>
+
+      <article class="step-card" data-step="2">
+        <div class="step-top">
+          <span class="step-num">ШАГ 02</span>
+          <button class="check-btn" type="button">Отметить</button>
+        </div>
+        <h3>Задайте три опоры</h3>
+        <p>ChatGPT пока не знает ваш контекст. Дайте ему три ориентира: для кого ролик, какую боль он закрывает и что зритель сможет сделать сразу после просмотра.</p>
+        <div class="step-ex">Без этих трёх опор нейросеть всегда скатывается в общие советы из учебника.</div>
+      </article>
+
+      <article class="step-card" data-step="3">
+        <div class="step-top">
+          <span class="step-num">ШАГ 03</span>
+          <button class="check-btn" type="button">Отметить</button>
+        </div>
+        <h3>Просите 3 разных начала</h3>
+        <p>Никогда не берите первый вариант вступления. Попросите сразу три разных хука на первые 2 секунды и выберите тот, который цепляет сильнее.</p>
+        <div class="step-ex">Контраст, личная проверка или разрыв привычного шаблона работают лучше всего.</div>
+      </article>
+
+      <article class="step-card" data-step="4">
+        <div class="step-top">
+          <span class="step-num">ШАГ 04</span>
+          <button class="check-btn" type="button">Отметить</button>
+        </div>
+        <h3>Прочитайте вслух и вычеркните лишнее</h3>
+        <p>Главный фильтр живого сценария: проговорите текст вслух. Всё, что звучит неестественно и что вы сами бы не сказали в разговоре, сразу меняйте.</p>
+        <div class="step-ex">На правку уходит 30 секунд, а ощущение «написано нейросетью» исчезает полностью.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">3 ФОРМУЛЫ ХУКОВ <span class="acc">НА ПЕРВЫЕ 2 СЕКУНДЫ</span></h2>
+    </div>
+    <div class="hooks-list">
+      <div class="hook-card">
+        <div>
+          <div class="hook-tag">01 · ОТКАЗ ОТ ОШИБКИ</div>
+          <div class="hook-formula">«Я бы не стала [привычное действие], потому что [главная причина]»</div>
+          <div class="hook-sample">Пример: «Я бы не стала писать ChatGPT просто «придумай мне рилс», потому что он пока вообще вас не знает».</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Я бы не стала [привычное действие], потому что [главная причина].">Копировать</button>
+      </div>
+
+      <div class="hook-card">
+        <div>
+          <div class="hook-tag">02 · БЫСТРЫЙ РЕЗУЛЬТАТ С ЦИФРОЙ</div>
+          <div class="hook-formula">«Вот [число] вещи, которые за [время] решат [конкретную задачу]»</div>
+          <div class="hook-sample">Пример: «Вот 3 строчки в запросе, после которых ChatGPT за 2 минуты пишет живой сценарий без воды».</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Вот [число] вещи, которые за [время] решат [конкретную задачу].">Копировать</button>
+      </div>
+
+      <div class="hook-card">
+        <div>
+          <div class="hook-tag">03 · КОНТРАСТ ДО / ПОСЛЕ</div>
+          <div class="hook-formula">«Почему у одних [сильный результат], а у других [типичный провал]?»</div>
+          <div class="hook-sample">Пример: «Почему у одних ролики приносят заявки каждый день, а у других застревают на 200 просмотрах?»</div>
+        </div>
+        <button class="btn-light copy-hook" type="button" data-copy="Почему у одних [сильный результат], а у других [типичный провал]?">Копировать</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-box">
+    <div>
+      <h2>БОЛЬШЕ РАБОЧИХ ИИ-ИНСТРУМЕНТОВ</h2>
+      <p>В моём Telegram-канале CTRL + AI + STASHA регулярно выкладываю готовые промпты, интерактивные гайды и разборы систем, которые снимают рутину по блогу.</p>
+    </div>
+    <a class="btn-gold" href="https://t.me/stashaai" target="_blank" rel="noopener">Перейти в @stashaai ✦</a>
+  </section>
+
+  <footer class="footer">
+    ✦ CTRL + AI + STASHA · <a href="https://t.me/stashaai" target="_blank" rel="noopener">@STASHAAI</a> · <a href="https://kim44085978-oss.github.io/ig-skills-guide/" target="_blank" rel="noopener">13 ИИ-СКИЛЛОВ ДЛЯ БЛОГА</a>
+  </footer>
+</div>
+
+<script>
+  const fIdea = document.getElementById('fIdea');
+  const fAudience = document.getElementById('fAudience');
+  const fProblem = document.getElementById('fProblem');
+  const fResult = document.getElementById('fResult');
+  const promptPreview = document.getElementById('promptPreview');
+  const copyPromptBtn = document.getElementById('copyPromptBtn');
+  const fillDemoBtn = document.getElementById('fillDemoBtn');
+  const clearBtn = document.getElementById('clearBtn');
+
+  function buildPrompt() {
+    const idea = fIdea.value.trim() || '[напишите одну простую мысль]';
+    const audience = fAudience.value.trim() || '[опишите зрителя в 1 предложении]';
+    const problem = fProblem.value.trim() || '[какую конкретную задачу решает ролик]';
+    const result = fResult.value.trim() || '[что человек сможет сделать сразу после просмотра]';
+    return (
+`Мне нужен короткий сценарий для Reels на 35-45 секунд.
+
+Моя главная мысль: ${idea}
+Для кого этот ролик: ${audience}
+Какую проблему он решает: ${problem}
+Что человек сделает после просмотра: ${result}
+
+Задача:
+1. Предложи 3 разных цепляющих начала на первые 2 секунды (разные механики: контраст, отказ от ошибки, быстрый результат).
+2. Напиши один короткий сценарий живым разговорным языком на «вы», без канцелярита, длинных вступлений, воды и нейросетевых штампов.`
+    );
+  }
+
+  function renderPrompt() {
+    promptPreview.textContent = buildPrompt();
+  }
+
+  [fIdea, fAudience, fProblem, fResult].forEach(el => el.addEventListener('input', renderPrompt));
+  renderPrompt();
+
+  fillDemoBtn.addEventListener('click', () => {
+    fIdea.value = 'Как новичку придумать рабочую тему для блога без мучений';
+    fAudience.value = 'Эксперты и предприниматели, которые хотят выйти в Reels с нуля';
+    fProblem.value = 'Ступор перед камерой и непонимание, о чём снимать ролики';
+    fResult.value = 'За 10 минут выпишет 5 конкретных тем на ближайшую неделю';
+    renderPrompt();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    [fIdea, fAudience, fProblem, fResult].forEach(el => el.value = '');
+    renderPrompt();
+  });
+
+  async function copyText(text, btn, defaultLabel) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.textContent = 'Скопировано ✓';
+    setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+  }
+
+  copyPromptBtn.addEventListener('click', () => {
+    copyText(buildPrompt(), copyPromptBtn, 'Скопировать готовый запрос');
+  });
+
+  document.querySelectorAll('.copy-hook').forEach(btn => {
+    btn.addEventListener('click', () => {
+      copyText(btn.dataset.copy, btn, 'Копировать');
+    });
+  });
+
+  const cards = document.querySelectorAll('.step-card');
+  const progCount = document.getElementById('progCount');
+  const progFill = document.getElementById('progFill');
+
+  function updateProgress() {
+    const done = document.querySelectorAll('.step-card.done').length;
+    progCount.textContent = `${done} из ${cards.length}`;
+    progFill.style.width = `${(done / cards.length) * 100}%`;
+  }
+
+  cards.forEach(card => {
+    const btn = card.querySelector('.check-btn');
+    btn.addEventListener('click', () => {
+      card.classList.toggle('done');
+      btn.textContent = card.classList.contains('done') ? 'Готово ✓' : 'Отметить';
+      updateProgress();
+    });
+  });
+</script>
+</body>
+</html>
